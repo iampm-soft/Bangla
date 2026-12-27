@@ -6,7 +6,7 @@ const K={},T={},now={},old={},MAP={l:['ArrowLeft','KeyA'],r:['ArrowRight','KeyD'
 onkeydown=e=>{K[e.code]=1;snd();if(/Arrow|Space/.test(e.code))e.preventDefault()};onkeyup=e=>K[e.code]=0;onblur=()=>{for(let k in K)K[k]=0};
 function poll(){const P=[...(navigator.getGamepads?.()||[])].filter(p=>p);for(const n in MAP){old[n]=now[n];now[n]=T[n]||MAP[n].some(k=>K[k])||P.some(p=>PAD[n].some(b=>p.buttons[b]?.pressed)||(n=='l'&&p.axes[0]<-.4)||(n=='r'&&p.axes[0]>.4))}if(hit('j')||hit('a'))snd();if(hit('m'))mute=!mute;if(hit('q'))location.href='index.html'}
 const hit=n=>now[n]&&!old[n];
-if('ontouchstart'in window)for(const[n,t,x]of[['l','◀','left:2vw'],['r','▶','left:22vw'],['j','⤒','right:2vw'],['a','🎁','right:22vw']]){const b=document.createElement('button');b.textContent=t;b.style.cssText='position:fixed;bottom:3vh;width:17vw;max-width:90px;height:64px;font-size:28px;border:0;border-radius:32px;background:#fff6;touch-action:none;'+x;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);T[n]=1;snd()};b.onpointerup=b.onpointercancel=()=>T[n]=0;document.body.append(b)}
+if('ontouchstart'in window)for(const[n,t,x]of[['l','◀','left:2vw'],['r','▶','left:22vw'],['j','⤒','right:2vw'],...(/mikolaj|diamenty/.test(location.pathname)?[['a',location.pathname.includes('mikolaj')?'🎁':'⛏','right:22vw']]:[])]){const b=document.createElement('button');b.textContent=t;b.style.cssText='position:fixed;bottom:3vh;width:17vw;max-width:90px;height:64px;font-size:28px;border:0;border-radius:32px;background:#fff6;touch-action:none;'+x;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);T[n]=1;snd()};b.onpointerup=b.onpointercancel=()=>T[n]=0;document.body.append(b)}
 // dźwięk: syntezator, a pliki sfx/*.mp3 (ho, laugh, fire) mają pierwszeństwo
 let ac,out,mute=false,note=0,next=0;const F={};
 for(const n of['ho','laugh','fire']){const a=new Audio('sfx/'+n+'.mp3');a.oncanplaythrough=()=>F[n]=a}
@@ -22,6 +22,7 @@ function sfx(n){if(!ac||mute)return;if(F[n]){F[n].currentTime=0;F[n].play();retu
 if(n=='ho')for(let i=0;i<3;i++){const u=t+i*.36;noise(u,.1,.12,'bandpass',600,.04);voice(u+.05,.28,135-i*8,95-i*6,[430,800,2500],2.2)}
 if(n=='laugh')for(let i=0;i<8;i++){const u=t+i*.14+(i>4?.05:0);noise(u,.05,.05,'highpass',2500,.02);voice(u+.02,.11,460+(i<3?i*40:120-i*14),380,[950,1500,3100],.9)}
 if(n=='fire'){noise(t,1.8,1,'lowpass',500,.12);noise(t,.5,.5,'bandpass',1400,.2);for(let i=0;i<60;i++)noise(t+.2+Math.random()*1.8,.015+Math.random()*.03,Math.random()*.35,'highpass',2500,.002)}
+if(n=='fry'){noise(t,2.2,.22,'highpass',3200,.08);for(let i=0;i<90;i++)noise(t+Math.random()*2.1,.012+Math.random()*.02,Math.random()*.3,'highpass',1800,.002)}
 if(n=='gem'){bell(1568,t,.12,.5);bell(2349,t+.08,.1,.7)}if(n=='jump')osc('sine',260,t,.2,env(t,.2,.12),620)}
 // Jingle Bells (domena publiczna): dzwonki, miękki bas i janczary
 const N=[4,4,4,0,4,4,4,0,4,7,0,2,4,0,0,0,5,5,5,5,5,4,4,4,4,2,2,4,2,0,7,0],HZ=[262,0,294,0,330,349,0,392];
