@@ -1,8 +1,8 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Diamenty Szamotuł</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=2"></script><script>
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Diamenty Szamotuł</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=3"></script><script>
 let p,cam=0,gems,foes,got,won;
 const PL=[[0,450,500],[580,450,350],[700,340,150],[1020,400,220],[1330,330,200],[1620,450,450],[1800,340,130],[2160,390,180],[2430,310,180],[2700,430,500],[2900,320,160],[3290,380,200],[3580,450,600]];
 function reset(){p={x:60,y:450,vy:0,d:1,on:0,safe:[60,450]};got=0;won=0;gems=[];PL.forEach(([x,y,w])=>{for(let i=1;i<4;i++)gems.push({x:x+w*i/4,y:y-45-(i==2)*35})});foes=[2,5,9,12].map(i=>({i,x:PL[i][0]+90,d:1}))}reset();
-loop((t,dt)=>{if(won){if(hit('j'))reset()}else{const m=(now.r?1:0)-(now.l?1:0);if(m)p.d=m;p.x=Math.max(20,p.x+m*270*dt);if(hit('j')&&p.on){p.vy=-640;sfx('jump')}p.vy+=1400*dt;if(now.j&&p.vy>90)p.vy=90;const oy=p.y;p.y+=p.vy*dt;p.on=0;
+loop((t,dt)=>{if(won){if(hit('j'))reset()}else{const m=(now.r?1:0)-(now.l?1:0);if(m)p.d=m;p.x=Math.max(20,p.x+m*270*dt);if(hit('j')&&p.on){p.vy=-640;sfx('jump')}swing-=dt;if(hit('a')&&swing<=0){swing=.35;sfx('jump')}for(const f of foes)if(!f.dead&&swing>0&&Math.abs(f.x-p.x-p.d*40)<40&&Math.abs(PL[f.i][1]-p.y)<30){f.dead=1;sfx('gem')}p.vy+=1400*dt;if(now.j&&p.vy>90)p.vy=90;const oy=p.y;p.y+=p.vy*dt;p.on=0;
 for(const[x,y,w]of PL)if(p.vy>=0&&oy<=y+1&&p.y>=y&&p.x>x-12&&p.x<x+w+12){p.y=y;p.vy=0;p.on=1;p.safe=[x+40,y]}
 if(p.y>650){[p.x,p.y]=p.safe;p.vy=0}
 for(const f of foes){if(f.dead)continue;const[x,y,w]=PL[f.i];f.x+=f.d*70*dt;if(f.x>x+w-20)f.d=-1;if(f.x<x+20)f.d=1;if(Math.abs(p.x-f.x)<34&&p.y>y-45&&p.y<=y+5){if(p.vy>50){f.dead=1;p.vy=-450;sfx('gem')}else{p.x=f.x-90*Math.sign(f.x-p.x||1)}}}
@@ -12,5 +12,5 @@ PL.forEach(([x,y,w],i)=>house(x,y,w,i));
 for(const d of gems){const y=d.y+Math.sin(t*3+d.x)*4;g.shadowColor='#7ff';g.shadowBlur=16;P('#37d6f5',d.x-13,y-5,d.x-6,y-13,d.x+6,y-13,d.x+13,y-5,d.x,y+13);P('#c9fbff',d.x-13,y-5,d.x+13,y-5,d.x,y+13,d.x-3,y-5);g.shadowBlur=0}
 for(const f of foes){if(f.dead)continue;const y=PL[f.i][1];E(f.x,y-15,18,16,'#fff');E(f.x,y-38,12,12,'#eef');E(f.x-4,y-40,2,2,'#000');E(f.x+4,y-40,2,2,'#000');P('#f80',f.x,y-37,f.x+f.d*16,y-35,f.x,y-32)}
 hero(p.x,p.y,p.d,t,now.l||now.r);g.restore();text(`Diamenty: ${got} / ${got+gems.length}`,20,40,28,'left');
-if(t<8)text('Strzałki: bieg. Spacja / A: skok, przytrzymaj, by szybować',W/2,90,22);if(won){text('Brawo! Wszystkie diamenty z Szamotuł są Twoje!',W/2,240,34);text('Skok = zagraj jeszcze raz',W/2,290)}});
+if(t<8)text('Strzałki: bieg. Spacja / A: skok, przytrzymaj, by szybować. ↓ / X: kilof',W/2,90,22);if(won){text('Brawo! Wszystkie diamenty z Szamotuł są Twoje!',W/2,240,34);text('Skok = zagraj jeszcze raz',W/2,290)}});
 </script></html>
