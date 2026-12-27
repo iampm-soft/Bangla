@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Diamenty Szamotuł</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=3"></script><script>
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Diamenty Szamotuł</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=4"></script><script>
 let p,cam=0,gems,foes,got,won;
 const PL=[[0,450,500],[580,450,350],[700,340,150],[1020,400,220],[1330,330,200],[1620,450,450],[1800,340,130],[2160,390,180],[2430,310,180],[2700,430,500],[2900,320,160],[3290,380,200],[3580,450,600]];
 function reset(){p={x:60,y:450,vy:0,d:1,on:0,safe:[60,450]};got=0;won=0;gems=[];PL.forEach(([x,y,w])=>{for(let i=1;i<4;i++)gems.push({x:x+w*i/4,y:y-45-(i==2)*35})});foes=[2,5,9,12].map(i=>({i,x:PL[i][0]+90,d:1}))}reset();
