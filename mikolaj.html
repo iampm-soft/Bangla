@@ -23,7 +23,7 @@ if(st=='drop'){const k=clamp((clock-.7)/1.2),ex=sl.x+16,ey=sl.y-18-Math.min(1,cl
 else{pres={x:s.x-s.d*26,y:s.y-48};const c=HS.find(r=>Math.abs(s.x-r.c)<75&&s.y==r.y);if(hit('a')&&s.on&&c){h=c;ok=c.i==target;s.d=c.c>s.x?1:-1;pres=null;sfx('ho');start('dive')}}}
 else if(st=='dive'){const k=clamp(clock/.7);fly(h.c,h.y-44,k,110);if(clock>.7)s.y=h.y-44+clamp((clock-.7)/.4)*100;
 if(clock>1.7){from={x:h.c,y:h.y};if(ok){score+=10;sfx('laugh');boom(h.c,h.y-60,['#ffd54a','#fff','#7ff'],50);go('out')}else{miss++;burn=4;sfx('fire');sfx('fry');boom(h.c,h.y-60,['#f50','#fb0','#f22'],80);go('bad')}}}
-else if(st=='out'){const k=clamp(clock/.9),side=h.c-80;fly(side,h.y,k,170);if(k==1){s.on=1;s.vy=0;s.last=h;if(score>=100)start('board');else go('wait')}}
+else if(st=='out'){const k=clamp(clock/.9),side=h.c-80;fly(side,h.y,k,170);if(k==1){s.on=1;s.vy=0;s.last=h;if(score>=100)start('board');else{pick();tt=0;go('wait')}}}
 else if(st=='bad'){const k=clamp(clock/2.2);fly(h.c-80,h.y,k,330);if(Math.random()<.7){puff(s.x,s.y-18,'#ff8a1e',7);puff(s.x,s.y-10,'#77708899',11)}
 if(k==1){s.on=1;s.vy=0;s.last=h;if(miss>=5){sfx('fry');start('crash')}else{pick();tt=0;go('wait')}}}
 else if(st=='wait'){if(s.y<h.y)s.y=h.y;if(clock>1.6)go('drop')}

@@ -28,6 +28,7 @@ for(let i=0;i<16;i++){const u=i*LEN/16+4,h=7+i*5%6;mkHouse(u,h,8,COL[(i+3)%6],38
 const b=group();put(b,48,0,48);box(16,15,8,'#99463a',0,7.5,0,b);for(let i=0;i<5;i++){box(16-i*3.2,2.2,2,'#99463a',0,16+i*2.2,3,b);for(const x of[-1,1])cone(.5,1.6,'#f4f8ff',x*(8-i*1.6),17.9+i*2.2,3,b,6)}for(const x of[-4,0,4])box(1.8,8,.3,'#ffc95c',x,8,4.1,b,.7)}
 ball(5,'#fff0bd',40,45,60,sc,1);
 const flakes=[];for(let i=0;i<350;i++){const f=ball(.07,'#ffffff',Math.random()*70-35,Math.random()*30,Math.random()*70-35,sc,.6);f.castShadow=false;flakes.push(f)}
+const arrow=group();cone(1.1,1.6,'#ffe94a',0,0,0,arrow).rotation.x=Math.PI;cyl(.4,1.4,'#ffe94a',0,1.4,0,arrow);arrow.traverse(m=>{if(m.isMesh)m.material=mat('#ffe94a',1)});
 // postacie
 function santaModel(p){const o=group(p),legs=[];for(const x of[-.4,.4]){const l=group(o);l.position.set(x,.8,0);cyl(.27,.6,'#d92535',0,-.25,0,l);box(.55,.35,.8,'#33252e',0,-.63,.12,l);legs.push(l)}
 ball(.85,'#d92535',0,1.45,0,o);cyl(.87,.2,'#33252e',0,1.3,0,o);box(.4,.3,.1,'#ffcb3d',0,1.3,.87,o);cyl(.75,.2,'#ffffff',0,.85,0,o);for(const x of[-.95,.95]){const a=cyl(.22,.9,'#d92535',x,1.55,0,o);a.rotation.z=x*.7;ball(.25,'#2f8f55',x*1.35,1.15,0,o)}
@@ -43,7 +44,7 @@ const burst=(p,cols,n)=>{for(let i=0;i<n;i++)puff(p,cols[i%cols.length],10)};
 // zasady jak w grze 2D
 let s,st,clock,score,miss,target,tt,from,h,ok,black,camU,slU,slY;
 const go=n=>{st=n;clock=0},clamp=k=>Math.max(0,Math.min(1,k)),lerp=(a,b,k)=>a+(b-a)*k,wrap=d=>((d%LEN)+LEN*1.5)%LEN-LEN/2;
-const pick=()=>{let n;do n=Math.random()*NH|0;while(n==target);target=n;tt=0};
+const pick=()=>{let n;do n=Math.random()*NH|0;while(n==target||Math.min((n-target+NH)%NH,(target-n+NH)%NH)>3);target=n;tt=0};
 function reset(){score=miss=black=0;camU=slU=0;s={u:0,y:20,vy:0,d:1,on:0,last:roof[0]};go('intro');pick()}reset();
 const start=n=>{from={u:s.u,y:s.y};go(n)},fly=(u,y,k,up)=>{s.u=from.u+wrap(u-from.u)*k;s.y=lerp(from.y,y,k)+Math.sin(k*Math.PI)*up};
 function tint(o,dark){o.traverse(m=>{if(m.isMesh){m.userData.m=m.userData.m||m.material;m.material=dark?mat('#3a2c2a'):m.userData.m}})}
@@ -54,12 +55,12 @@ else if(st=='leap'){const k=clamp(clock/1.3);fly(0,HG[0],k,4);if(k==1){s.y=HG[0]
 else if(st=='drop'||st=='carry'){const m=(now.r?1:0)-(now.l?1:0);if(m)s.d=m;s.u+=m*9*dt;if(hit('j')&&s.on){s.vy=12;sfx('jump')}s.vy-=26*dt;const oy=s.y;s.y+=s.vy*dt;s.on=0;
 for(const r of roof)if(s.vy<=0&&Math.abs(wrap(s.u-r.c))<r.w/2+.4&&oy>=r.h-.05&&s.y<=r.h){s.y=r.h;s.vy=0;s.on=1;s.last=r}
 if(s.y<1){s.u=s.last.c;s.y=s.last.h+3;s.vy=0}
-if((tt+=dt)>5){pick();sfx('gem')}
+if((tt+=dt)>8){pick();sfx('gem')}
 if(st=='drop'){if(clock>1.8){go('carry');sfx('gem')}}else{const r=roof.find(r=>Math.abs(wrap(s.u-r.u))<3.5&&Math.abs(s.y-r.h)<.1);if(hit('a')&&s.on&&r){h=r;ok=r==roof[target];sfx('ho');start('dive')}}}
 else if(st=='dive'){const k=clamp(clock/.7);fly(h.u,h.h+2.2,k,3);if(clock>.7)s.y=h.h+2.2-clamp((clock-.7)/.5)*3.8;
 if(clock>1.8){const top=pos(h.u,h.h+3);if(ok){score+=10;sfx('laugh');burst(top,['#ffd54a','#ffffff','#7fffff'],50);s.y=h.h;from={u:h.u,y:h.h};go('out')}else{miss++;black=4;sfx('fire');sfx('fry');burst(top,['#ff5500','#ffbb00','#ff2222'],70);from={u:h.u,y:h.h};go('bad')}}}
 else if(st=='out'||st=='bad'){const k=clamp(clock/(st=='out'?.9:2.2));fly(h.c-2,h.h,k,st=='out'?4.5:9);if(st=='bad'){puff(pos(s.u,s.y+.5),Math.random()<.5?'#ff8a1e':'#777788',1.5)}
-if(k==1){s.on=1;s.vy=0;s.last=h;if(score>=100)start('board');else if(miss>=5){sfx('fry');start('crash')}else{if(st=='bad')pick();go('wait')}}}
+if(k==1){s.on=1;s.vy=0;s.last=h;if(score>=100)start('board');else if(miss>=5){sfx('fry');start('crash')}else{pick();go('wait')}}}
 else if(st=='wait'){if(clock>1.3)go('drop')}
 else if(st=='crash'){const k=clamp(clock/1.5);fly(slU,slY+.8,k,4);if(k==1)go('revive')}
 else if(st=='revive'){if(clock>4){black=0;sfx('ho');go('away')}}
@@ -73,12 +74,14 @@ santa.userData.legs.forEach((l,i)=>l.rotation.x=(now.l||now.r)&&s.on?Math.sin(t*
 elves.forEach((e,i)=>{e.position.y=.7+(st=='revive'?Math.abs(Math.sin(t*9+i*1.5))*.5:0);e.userData.arms.forEach(a=>a.rotation.x=(st=='drop'&&i==1&&clock<1)||st=='revive'?-2.8+Math.sin(t*14)*.3:0)});
 gft.visible=st=='drop'||st=='carry'||st=='dive'&&clock<1;
 if(st=='drop'){const k=clamp((clock-.7)/1.1),a=pos(slU,slY+3.5,17),b=pos(s.u,s.y+4.3);gft.position.set(lerp(a[0],b[0],k),lerp(a[1],b[1],k)+Math.sin(k*Math.PI)*3,lerp(a[2],b[2],k))}else if(st=='carry')gft.position.set(...pos(s.u-s.d*1.3,s.y+1.8));else gft.position.set(...pos(s.u+1,s.y+1.5,R0-.5));
-const lit=st=='carry'||st=='drop'||st=='wait';roof.forEach((r,i)=>{const on=lit&&i==target&&Math.sin(t*(tt>3.5?22:9))>-.2;r.lamp.visible=on;r.l.intensity=on?2.5:0});
+const lit=st=='carry'||st=='drop'||st=='wait';roof.forEach((r,i)=>{const on=lit&&i==target&&Math.sin(t*(tt>6?22:9))>-.2;r.lamp.visible=on;r.l.intensity=on?2.5:0});
+arrow.visible=lit;if(lit){const r=roof[target];arrow.position.set(...pos(r.u,r.h+6+Math.sin(t*5)*.5))}
 for(const f of fx){if(f.t<=0)continue;f.t-=dt;f.v[1]-=5*dt;f.m.position.x+=f.v[0]*dt;f.m.position.y+=f.v[1]*dt;f.m.position.z+=f.v[2]*dt;if(f.t<=0)f.m.position.y=-20}
 for(const f of flakes){f.position.y-=dt*2;if(f.position.y<0)f.position.y=30}
 camU+=wrap((riding?slU:s.u)-camU)*Math.min(1,dt*4);const cy=riding?13:Math.min(s.y,13);cam.position.set(...pos(camU,cy+8,3));cam.lookAt(...pos(camU,riding?15:cy+2));ren.render(sc,cam);
 g.clearRect(0,0,W,H);text(`Punkty: ${score} / 100`,20,38,26,'left');text(`Pomyłki: ${miss} / 5`,940,38,26,'right');
 if(st=='carry')text('Wskocz do komina ze światłem: ↓ / X / 🎁',W/2,80,22);
+if(lit){const k=Math.round(wrap(roof[target].c-s.u)/STEP),n=Math.abs(k),dom=n+(n==1?' dom':n<5?' domy':' domów');text(k==0?'▼ To ten dom! ▼':k>0?dom+' w prawo ▶':'◀ '+dom+' w lewo',W/2,125,34)}
 if(st=='revive')text('Elfy reanimują Mikołaja!',W/2,100,30);
 if(st=='away'&&clock>3){text(miss>=5?'Elfy uratowały Mikołaja!':'Wesołych Świąt!',W/2,240,42);text('Skok = nowa gra',W/2,290)}});
 </script></html>
