@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Łzy Halszki</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=6"></script><script>
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Czarna Księżniczka</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=7"></script><script>
 const L=[[110,460,740]];for(let i=1;i<=18;i++)L.push([[110,330,590,670,450,210][(i-1)%6],460-i*115,180]);
 let p,cam,tears,n,won;
 function reset(){p={x:480,y:460,vx:0,vy:0,d:1,on:0};cam=0;n=0;won=0;tears=L.slice(1).map(([x,y,w])=>({x:x+w/2,y:y-45}));for(let i=1;i<7;i++)tears.push({x:i%2?135:825,y:460-i*320})}reset();
@@ -14,4 +14,4 @@ for(const a of tears){const y=a.y+Math.sin(t*3+a.x)*4;glow(a.x,y,28,'#7fd4ff77')
 ghost(p.x,p.y,p.d,t,won);g.restore();text(`Łzy: ${n} / ${n+tears.length}`,130,40,28,'left');
 if(n==0&&p.y>300)text('Przy murze naciśnij skok, by się odbić',W/2,90,22);
 if(won){text('Halszka znów się uśmiecha!',W/2,230,42);text('Skok = zagraj jeszcze raz',W/2,285)}});
-</script></html>
+</script><script src="help.js?v=8"></script></html>

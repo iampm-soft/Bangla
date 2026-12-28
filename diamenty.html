@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Diamenty</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=6"></script><script>
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Kilof i Błysk</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=7"></script><script>
 let p,cam=0,gems,foes,got,won;
 const PL=[[0,450,500],[580,450,350],[700,340,150],[1020,400,220],[1330,330,200],[1620,450,450],[1800,340,130],[2160,390,180],[2430,310,180],[2700,430,500],[2900,320,160],[3290,380,200],[3580,450,600]];
 function reset(){p={x:60,y:450,vy:0,d:1,on:0,safe:[60,450]};got=0;won=0;gems=[];PL.forEach(([x,y,w])=>{for(let i=1;i<4;i++)gems.push({x:x+w*i/4,y:y-45-(i==2)*35})});foes=[2,5,9,12].map(i=>({i,x:PL[i][0]+90,d:1}))}reset();
@@ -13,4 +13,4 @@ for(const d of gems){const y=d.y+Math.sin(t*3+d.x)*4;g.shadowColor='#7ff';g.shad
 for(const f of foes){if(f.dead)continue;const y=PL[f.i][1];E(f.x,y-15,18,16,'#fff');E(f.x,y-38,12,12,'#eef');E(f.x-4,y-40,2,2,'#000');E(f.x+4,y-40,2,2,'#000');P('#f80',f.x,y-37,f.x+f.d*16,y-35,f.x,y-32)}
 hero(p.x,p.y,p.d,t,now.l||now.r);g.restore();text(`Diamenty: ${got} / ${got+gems.length}`,20,40,28,'left');
 if(t<8)text('Strzałki: bieg. Spacja / A: skok, przytrzymaj, by szybować. ↓ / X: kilof',W/2,90,22);if(won){text('Brawo! Wszystkie diamenty są Twoje!',W/2,240,34);text('Skok = zagraj jeszcze raz',W/2,290)}});
-</script></html>
+</script><script src="help.js?v=8"></script></html>

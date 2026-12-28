@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Mikołaj i kominy</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=6"></script><script>
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Prezent w Komin</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}</style><canvas></canvas><script src="s.js?v=7"></script><script>
 const HS=[[10,400],[170,350],[330,410],[490,340],[650,400],[810,360]].map(([x,y],i)=>({x,y,w:140,c:x+105,i}));
 let s,st,clock,score,miss,target,pres,fx,burn,sl;
 function go(n){st=n;clock=0}
@@ -45,4 +45,4 @@ fx=fx.filter(f=>(f.t-=dt)>0);for(const f of fx){f.x+=f.vx*dt;f.y+=(f.vy+=(f.r?0:
 text(`Punkty: ${score} / 100`,20,38,26,'left');text(`Pomyłki: ${miss} / 5`,940,38,26,'right');
 if(st=='carry')text('Podejdź do migającego komina i wskocz: ↓ / X / 🎁',W/2,250,22);
 if(st=='away'&&clock>3){text(lost?'Elfy uratowały Mikołaja!':'Wesołych Świąt!',W/2,240,42);text('Skok = nowa gra',W/2,290)}});
-</script></html>
+</script><script src="help.js?v=8"></script></html>
