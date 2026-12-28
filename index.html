@@ -6,9 +6,9 @@ article{width:210px;padding:18px 14px;border-radius:26px;background:#ffffff12;bo
 article.on{border-color:#7ef3ff;transform:translateY(-8px) scale(1.04);box-shadow:0 0 35px #7ef3ff77}
 i{font-size:70px;font-style:normal}h2{font-size:21px;margin:8px 0}p{opacity:.8;min-height:40px}small{display:block;color:#ffd54a;min-height:18px}
 button{margin-top:8px;font:800 15px inherit;border:0;border-radius:20px;padding:8px 16px;background:#ffd54a;color:#14204a}</style>
-<h1>RYNEK GRACZY</h1><p>Szamotulskie gry na świąteczną przerwę · sześć wyzwań</p><main></main>
-<script src="help.js?v=8"></script><script>
-const G=[['diamenty','diamenty','⛏️','Kilof & Błysk','Skacz po dachach i zgarniaj diamenty'],['mikolaj','mikolaj','🎁','Prezent w Komin','Traf zanim komin zgaśnie'],['mikolaj3d','mikolaj3d','🚀','Gorący Zrzut 3D','Zły komin = przypieczony Mikołaj'],['mikolaj-lot','mikolaj-lot','🛷','Sanie nad Miastem','Pędź nad dachami i celuj w komin'],['duch','duch','👻','Czarna Księżniczka','Mury, odbicia i łzy z legendy'],['rybobranie','rybobranie-szamotuly/index','🐟','Lodowy Połów','Łyżwy, ryby i slalom po rynku']];
+<h1>RYNEK GRACZY</h1><p>Szamotulskie gry na świąteczną przerwę · osiem wyzwań</p><main></main>
+<script src="help.js?v=9"></script><script>
+const G=[['diamenty','diamenty','⛏️','Kilof & Błysk','Skacz po dachach i zgarniaj diamenty'],['mikolaj','mikolaj','🎁','Prezent w Komin','Traf zanim komin zgaśnie'],['mikolaj3d','mikolaj3d','🚀','Gorący Zrzut 3D','Zły komin = przypieczony Mikołaj'],['mikolaj-lot','mikolaj-lot','🛷','Sanie nad Miastem','Pędź nad dachami i celuj w komin'],['duch','duch','👻','Czarna Księżniczka','Mury, odbicia i łzy z legendy'],['rybobranie','rybobranie-szamotuly/index','🐟','Lodowy Połów','Łyżwy, ryby i slalom po rynku'],['wieza-zupkowa','wieza-zupkowa','🍜','Wieża Zupki','Wskocz na szczyt po składniki zupki'],['zakupy','zakupy-na-pamiec/index','🛒','Zakupy na Pamięć','Zapamiętaj listę i zdąż do kasy']];
 let sel=0,old={};const M=document.querySelector('main'),go=()=>location.href=G[sel][1]+'.html';
 window.selected=()=>G[sel][0];
 const A=G.map(([k,,ic,n,d],i)=>{const a=document.createElement('article');let r;try{r=localStorage['rec_'+k]}catch(e){}a.innerHTML=`<i>${ic}</i><h2>${n}</h2><p>${d}</p><small>${r?'🏆 Twój rekord: '+Math.round(r)+' s':''}</small><button>❔ Jak grać</button>`;a.onclick=()=>{sel=i;go()};a.onmouseenter=()=>{sel=i;mark()};a.querySelector('button').onclick=e=>{e.stopPropagation();showHelp(k)};M.append(a);return a});

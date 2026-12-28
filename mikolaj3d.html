@@ -1,13 +1,13 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Gorący Zrzut 3D</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0b1644;overflow:hidden;user-select:none}canvas{grid-area:1/1}#gl{z-index:-1}</style><canvas></canvas>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script><script src="s.js?v=7"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script><script src="s.js?v=9"></script><script>
 if(!window.THREE){g.fillStyle='#fff';g.font='22px sans-serif';g.fillText('Nie udało się pobrać biblioteki 3D. Sprawdź internet.',40,60);throw 0}
 const T3=THREE,ren=new T3.WebGLRenderer({antialias:true});ren.domElement.id='gl';document.body.append(ren.domElement);ren.shadowMap.enabled=true;ren.shadowMap.type=T3.PCFSoftShadowMap;ren.toneMapping=T3.ACESFilmicToneMapping;
 const sc=new T3.Scene();sc.background=new T3.Color('#16235c');sc.fog=new T3.Fog('#2a3170',35,95);
 const cam=new T3.PerspectiveCamera(50,16/9,.5,200);
-function size(){ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(cv.clientWidth,cv.clientHeight)}addEventListener('resize',size);size();
-sc.add(new T3.HemisphereLight('#aab8ff','#584060',.75));const sun=new T3.DirectionalLight('#dfe6ff',.9);sun.position.set(8,40,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35});sc.add(sun);
+function size(){ren.setPixelRatio(Math.min(1,1280/cv.clientWidth)*RES);ren.setSize(cv.clientWidth,cv.clientHeight)}addEventListener('resize',size);size();
+sc.add(new T3.HemisphereLight('#aab8ff','#584060',.75));const sun=new T3.DirectionalLight('#dfe6ff',.9);sun.position.set(8,40,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35});sc.add(sun);
 const MT={},mat=(c,e)=>MT[c+e]=MT[c+e]||new T3.MeshStandardMaterial({color:c,roughness:.7,emissive:e?c:'#000000',emissiveIntensity:e||0});
-function add(geo,c,x,y,z,p=sc,e){const m=new T3.Mesh(geo,mat(c,e));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
+function add(geo,c,x,y,z,p=sc,e){const m=new T3.Mesh(geo,mat(c,e));m.position.set(x,y,z);geo.computeBoundingSphere();m.castShadow=geo.boundingSphere.radius>1.2;m.receiveShadow=true;p.add(m);return m}
 const box=(w,h,d,c,x,y,z,p,e)=>add(new T3.BoxGeometry(w,h,d),c,x,y,z,p,e),ball=(r,c,x,y,z,p,e)=>add(new T3.SphereGeometry(r,20,14),c,x,y,z,p,e),cone=(r,h,c,x,y,z,p,n=20)=>add(new T3.ConeGeometry(r,h,n),c,x,y,z,p),cyl=(r,h,c,x,y,z,p)=>add(new T3.CylinderGeometry(r,r,h,16),c,x,y,z,p);
 const group=(p=sc)=>{const o=new T3.Group();p.add(o);return o};
 // rynek
@@ -20,14 +20,14 @@ const COL=['#d9825b','#e0a83f','#5f9c80','#c45f70','#6c83bd','#a874ad'],roof=[];
 function mkHouse(u,h,w,c,r,chim){const o=group();put(o,u,0,r);box(w,h,7,c,0,h/2,0,o);box(w+.5,.5,7.5,'#f4f8ff',0,h-.2,0,o);box(w+.2,.25,7.2,'#f3e6d0',0,h*.45,0,o);
 for(let y=1.8;y<h-1;y+=2.5)for(let x=-w/2+1.5;x<w/2-1;x+=2.6){box(1.4,1.8,.2,'#f3e6d0',x,y,3.55,o);box(1.1,1.5,.2,(x*3+y)%5>1?'#ffc95c':'#2c3a6b',x,y,3.62,o,(x*3+y)%5>1?.8:0);box(.1,1.5,.1,'#5a3a30',x,y,3.75,o);box(1.6,.15,.4,'#ffffff',x,y-.95,3.7,o)}
 for(let x=-w/2+.6;x<w/2;x+=1.1){const s=cone(.14,.5+(x*7&1)*.4,'#d7ecff',x,h-.7,3.75,o,6);s.rotation.x=Math.PI}
-if(chim){const k=group(o);k.position.set(2.5,h,0);box(2.2,2,2.2,'#9b3d32',0,1,0,k);box(2.6,.35,2.6,'#f4f8ff',0,2,0,k);const lamp=ball(.55,'#ffe94a',0,4,0,k,1);const l=new T3.PointLight('#ffd040',2,12);l.position.set(0,3.5,1);k.add(l);roof.push({u:u+2.5,c:u,h,w,lamp,l})}}
+if(chim){const k=group(o);k.position.set(2.5,h,0);box(2.2,2,2.2,'#9b3d32',0,1,0,k);box(2.6,.35,2.6,'#f4f8ff',0,2,0,k);const lamp=ball(.55,'#ffe94a',0,4,0,k,1);const l={};roof.push({u:u+2.5,c:u,h,w,lamp,l})}}
 for(let i=0;i<NH;i++)mkHouse(i*STEP,HG[i],11,COL[i%6],R0,1);
 for(let i=0;i<16;i++){const u=i*LEN/16+4,h=7+i*5%6;mkHouse(u,h,8,COL[(i+3)%6],38,0);const o=group();put(o,u,h,38);const c=cone(5.6,4,'#8e3b32',0,2,0,o,4);c.rotation.y=Math.PI/4}
 // Baszta i schodkowy szczyt bazyliki
 {const o=group();put(o,8,0,48);box(7,20,7,'#a4503e',0,10,0,o);box(8,4,8,'#b05a45',0,21,0,o);const c=cone(6,6,'#8e3b32',0,26,0,o,4);c.rotation.y=Math.PI/4;for(let y=6;y<22;y+=5)box(1.2,2.2,.2,'#ffc95c',0,y,4.1,o,.8);
 const b=group();put(b,48,0,48);box(16,15,8,'#99463a',0,7.5,0,b);for(let i=0;i<5;i++){box(16-i*3.2,2.2,2,'#99463a',0,16+i*2.2,3,b);for(const x of[-1,1])cone(.5,1.6,'#f4f8ff',x*(8-i*1.6),17.9+i*2.2,3,b,6)}for(const x of[-4,0,4])box(1.8,8,.3,'#ffc95c',x,8,4.1,b,.7)}
 ball(5,'#fff0bd',40,45,60,sc,1);
-const flakes=[];for(let i=0;i<350;i++){const f=ball(.07,'#ffffff',Math.random()*70-35,Math.random()*30,Math.random()*70-35,sc,.6);f.castShadow=false;flakes.push(f)}
+const flakes=[];for(let i=0;i<100;i++){const f=ball(.07,'#ffffff',Math.random()*70-35,Math.random()*30,Math.random()*70-35,sc,.6);f.castShadow=false;flakes.push(f)}
 const arrow=group();cone(1.1,1.6,'#ffe94a',0,0,0,arrow).rotation.x=Math.PI;cyl(.4,1.4,'#ffe94a',0,1.4,0,arrow);arrow.traverse(m=>{if(m.isMesh)m.material=mat('#ffe94a',1)});
 // postacie
 function santaModel(p){const o=group(p),legs=[];for(const x of[-.4,.4]){const l=group(o);l.position.set(x,.8,0);cyl(.27,.6,'#d92535',0,-.25,0,l);box(.55,.35,.8,'#33252e',0,-.63,.12,l);legs.push(l)}
@@ -84,4 +84,4 @@ if(st=='carry')text('Wskocz do komina ze światłem: ↓ / X / 🎁',W/2,80,22);
 if(lit){const k=Math.round(wrap(roof[target].c-s.u)/STEP),n=Math.abs(k),dom=n+(n==1?' dom':n<5?' domy':' domów');text(k==0?'▼ To ten dom! ▼':k>0?dom+' w prawo ▶':'◀ '+dom+' w lewo',W/2,125,34)}
 if(st=='revive')text('Elfy reanimują Mikołaja!',W/2,100,30);
 if(st=='away'&&clock>3){text(miss>=5?'Elfy uratowały Mikołaja!':'Wesołych Świąt!',W/2,240,42);text('Skok = nowa gra',W/2,290)}});
-</script><script src="help.js?v=8"></script></html>
+</script><script src="help.js?v=9"></script></html>

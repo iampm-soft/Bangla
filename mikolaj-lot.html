@@ -7,20 +7,20 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="s.js?v=7"></script><script>
+<script src="s.js?v=9"></script><script>
 if(!window.THREE){g.fillStyle='#fff';g.fillText('Brak biblioteki 3D. Sprawdź internet.',40,60);throw 0}
 const T3=THREE,ren=new T3.WebGLRenderer({antialias:true});ren.domElement.id='gl';document.body.append(ren.domElement);ren.shadowMap.enabled=true;ren.shadowMap.type=T3.PCFSoftShadowMap;ren.toneMapping=T3.ACESFilmicToneMapping;
 const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(45,16/9,.5,400);sc.fog=new T3.Fog('#4a4672',45,130);
 const comp=new T3.EffectComposer(ren);comp.addPass(new T3.RenderPass(sc,cam));comp.addPass(new T3.UnrealBloomPass(new T3.Vector2(960,540),.6,.5,.82));
-function size(){const r=Math.min(2,devicePixelRatio||1);ren.setPixelRatio(r);ren.setSize(cv.clientWidth,cv.clientHeight);comp.setPixelRatio(r);comp.setSize(cv.clientWidth,cv.clientHeight)}addEventListener('resize',size);size();
+function size(){const r=Math.min(1,1280/cv.clientWidth)*RES;ren.setPixelRatio(r);ren.setSize(cv.clientWidth,cv.clientHeight);comp.setPixelRatio(r);comp.setSize(cv.clientWidth,cv.clientHeight)}addEventListener('resize',size);size();
 function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T3.CanvasTexture(c);t.encoding=T3.LinearEncoding;t.anisotropy=8;return t}
 const std=(o)=>new T3.MeshStandardMaterial(Object.assign({roughness:.75},o)),MC={},col=c=>MC[c]=MC[c]||std({color:c}),lit=c=>MC['l'+c]=MC['l'+c]||std({color:c,emissive:c,emissiveIntensity:1});
-function add(geo,m,x,y,z,p=sc){const o=new T3.Mesh(geo,typeof m=='string'?col(m):m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function add(geo,m,x,y,z,p=sc){const o=new T3.Mesh(geo,typeof m=='string'?col(m):m);o.position.set(x,y,z);geo.computeBoundingSphere();o.castShadow=geo.boundingSphere.radius>1.2;o.receiveShadow=true;p.add(o);return o}
 const box=(w,h,d,m,x,y,z,p)=>add(new T3.BoxGeometry(w,h,d),m,x,y,z,p),ball=(r,m,x,y,z,p)=>add(new T3.SphereGeometry(r,24,16),m,x,y,z,p),cyl=(a,b,h,m,x,y,z,p)=>add(new T3.CylinderGeometry(a,b,h,18),m,x,y,z,p),group=(p=sc)=>{const o=new T3.Group();p.add(o);return o};
 // niebo, światło, ziemia
 const sky3=add(new T3.SphereGeometry(180,32,20),new T3.MeshBasicMaterial({map:tex(8,256,c=>{const q=c.createLinearGradient(0,0,0,256);q.addColorStop(0,'#050b24');q.addColorStop(.35,'#27376e');q.addColorStop(.5,'#c27a86');q.addColorStop(1,'#4a4672');c.fillStyle=q;c.fillRect(0,0,8,256)}),side:T3.BackSide,fog:false}),0,0,0);
 const moon=ball(6,new T3.MeshBasicMaterial({color:'#fff3cc',fog:false}),0,55,-110);
-sc.add(new T3.HemisphereLight('#8fa4ff','#4a3550',.7));const sun=new T3.DirectionalLight('#bfd0ff',.9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:35,bottom:-35});sc.add(sun,sun.target);
+sc.add(new T3.HemisphereLight('#8fa4ff','#4a3550',.7));const sun=new T3.DirectionalLight('#bfd0ff',.9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-45,right:45,top:35,bottom:-35});sc.add(sun,sun.target);
 const ground=box(400,1,120,'#b9c4ea',0,-.5,-20);
 // tekstury
 const facade=(base,glowOnly)=>tex(256,256,c=>{c.fillStyle=glowOnly?'#000':base;c.fillRect(0,0,256,256);if(!glowOnly){for(let i=0;i<2500;i++){c.fillStyle=i%2?'#ffffff12':'#0000001a';c.fillRect(Math.random()*256,Math.random()*256,3,3)}c.fillStyle='#f3e6d0';for(const y of[0,82,166])c.fillRect(0,y,256,9)}for(let j=0;j<3;j++)for(let i=0;i<4;i++){const x=18+i*60,y=22+j*82,on=(i*3+j+base.charCodeAt(1))%4>0;if(!glowOnly){c.fillStyle='#f3e6d0';c.beginPath();c.roundRect(x-5,y-6,40,54,[18,18,3,3]);c.fill();c.fillStyle='#fff';c.fillRect(x-8,y+47,46,6)}c.fillStyle=on?'#ffc35a':glowOnly?'#000':'#22305e';c.beginPath();c.roundRect(x,y,30,44,[14,14,2,2]);c.fill();c.fillStyle=glowOnly?'#000':'#5a3a30';c.fillRect(x+14,y,3,44);c.fillRect(x,y+19,30,3)}});
@@ -54,7 +54,7 @@ const prez=group();box(1.1,1.1,1.1,'#2fa66a',0,0,0,prez);box(1.15,1.15,.25,lit('
 const dots=Array.from({length:10},()=>ball(.12,lit('#ffffff'),0,0,0));
 const pool=Array.from({length:160},()=>{const o=ball(.3,'#fff',0,-30,0);o.castShadow=false;return{o,t:0}});let pi=0;
 function puff(x,y,z,c,v){const f=pool[pi++%160];f.o.material=lit(c);f.o.position.set(x,y,z);f.v=[(Math.random()-.5)*v,(Math.random()-.2)*v,(Math.random()-.5)*v];f.t=1.2}
-const snow=(()=>{const geo=new T3.BufferGeometry(),a=new Float32Array(2400);for(let i=0;i<2400;i+=3){a[i]=Math.random()*80-30;a[i+1]=Math.random()*35;a[i+2]=Math.random()*40-20}geo.setAttribute('position',new T3.BufferAttribute(a,3));const p=new T3.Points(geo,new T3.PointsMaterial({color:'#fff',size:.18}));sc.add(p);return p})();
+const snow=(()=>{const geo=new T3.BufferGeometry(),a=new Float32Array(2400);for(let i=0;i<1200;i+=3){a[i]=Math.random()*80-30;a[i+1]=Math.random()*35;a[i+2]=Math.random()*40-20}geo.setAttribute('position',new T3.BufferAttribute(a,3));const p=new T3.Points(geo,new T3.PointsMaterial({color:'#fff',size:.18}));sc.add(p);return p})();
 // gra
 let st,clock,score,miss,x,y,vx,drop,goal,from,shake;
 function reset(){st='fly';clock=score=miss=shake=0;x=0;y=20;vx=10;drop=null;statue.visible=false;goal=null;parts.forEach((p,i)=>{p.position.set(...home[i]);p.visible=true});newGoal()}
@@ -86,4 +86,4 @@ g.clearRect(0,0,W,H);text(`Punkty: ${score} / 100`,20,38,26,'left');text(`Uszkod
 if(st=='fly'&&clock<7)text('Zrzuć prezent przed kominem: spacja / A / 🎁. ← → zmienia prędkość',W/2,500,21);
 if(st=='won'&&clock>2){text('Wesołych Świąt!',W/2,230,46);text('Skok = nowy lot',W/2,285)}
 if(st=='down'){text('Bum! Lądowanie obok Pary Szamotulskiej',W/2,90,32);text('Skok = nowy lot',W/2,135)}});
-</script><script src="help.js?v=8"></script></html>
+</script><script src="help.js?v=9"></script></html>
