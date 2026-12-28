@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Zakupy na pamięć</title>
+<meta name="description" content="Gra 3D w przeglądarce: zapamiętaj listę zakupów, jedź wózkiem między półkami, zbierz właściwe produkty i zdąż do kasy. Tryb liczenia sztuk, tryb z budżetem i gra we dwoje przez internet.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d81e2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd814'/%3E%3Cpath d='M5 8h4l3 12h11l3-9H11' fill='none' stroke='%2317171c' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='25' r='2.2' fill='%23d81e2c'/%3E%3Ccircle cx='22' cy='25' r='2.2' fill='%23d81e2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/czcionki.css">
+<link rel="stylesheet" href="styl.css">
+</head><body>
+<canvas id="c" aria-label="Alejka sklepowa widziana znad wózka"></canvas>
+<div id="blysk"></div>
+
+<div id="hud" hidden>
+  <div class="gora">
+    <div id="zegar" class="etyk" role="timer"></div><div id="budzet" class="etyk" hidden></div><div id="rywal" class="etyk" hidden></div><i></i>
+    <button id="cisza" class="okr" aria-label="Wyłącz dźwięk"></button><button id="pauza" class="okr" aria-label="Pauza"><svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.4" height="14" rx="1"/><rect x="11.6" y="3" width="4.4" height="14" rx="1"/></svg></button>
+  </div>
+  <button id="kl" class="karta lewa"></button><button id="kr" class="karta prawa"></button>
+  <div class="dol"><button id="stoj" class="pedal">Stój</button><div class="srodek"><button id="odloz">Odłóż ostatni<kbd>Backspace</kbd></button><button id="dokasy" class="glowny">Do kasy!<kbd>Enter</kbd></button></div><button id="szybciej" class="pedal">Szybciej</button></div>
+</div>
+<div id="glosnik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l7 5V4L7 9z"/><path d="M17 8.5q2.4 3.5 0 7M19.6 6q4.4 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span></div>
+<div id="dymek" role="status"></div>
+
+<main id="menu" class="panel">
+  <header><h1>Zakupy na pamięć</h1></header>
+  <div class="wn">
+    <p id="msg">Zapamiętaj listę, zanim zniknie. Potem jedź wózkiem między półkami i weź dokładnie to, co na niej było. Masz 5 minut.</p>
+    <div class="tryby" role="group" aria-label="Rodzaj gry"><button id="t0"><b>Liczę sztuki</b><span>Weź tyle, ile trzeba: 3 jabłka, 2 mleka.</span></button><button id="t1"><b>Liczę pieniądze</b><span>Zmieść się też w budżecie. Ceny są różne, szukaj promocji.</span></button></div>
+    <div class="dlug" role="group" aria-label="Długość listy"></div>
+    <button id="graj" class="glowny" disabled>Układam towar…</button>
+    <button id="duo" class="drugi">Graj we dwoje przez internet</button>
+    <div id="klaw" class="kb"><span><kbd>←</kbd><kbd>→</kbd> sięgnij na półkę</span><span><kbd>↑</kbd> szybciej</span><span><kbd>↓</kbd> stój</span><span><kbd>Enter</kbd> do kasy</span></div>
+    <button id="grafika" class="link"></button> <a class="link" href="../index.html">Wróć do Rynku Graczy</a>
+  </div>
+</main>
+
+<main id="okno" class="panel" hidden></main>
+
+<main id="lista" hidden><div class="kartka"><h2>Do kupienia</h2><ul></ul><p class="bud" hidden></p><div class="pasek"><i></i></div><button class="glowny">Pamiętam, jadę!</button></div></main>
+
+<main id="paragon" hidden></main>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/Pass.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="js/siec-ustawienia.js"></script>
+<script src="js/ustawienia.js"></script>
+<script src="js/modele.js"></script>
+<script src="js/sklep.js"></script>
+<script src="js/postac.js"></script>
+<script src="js/dzwiek.js"></script>
+<script src="js/siec.js"></script>
+<script src="js/gra.js"></script>
+<script src="../help.js?v=9"></script>
+</body></html>

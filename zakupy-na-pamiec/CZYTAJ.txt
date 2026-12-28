@@ -1,0 +1,34 @@
+ZAKUPY NA PAMIĘĆ: gra 3D w przeglądarce
+
+WGRANIE NA SERWER (Apache)
+1. Wgraj całą zawartość tego folderu do katalogu strony, np. public_html/zakupy.
+2. Otwórz https://twoja-domena.pl/zakupy/
+Nie trzeba PHP, bazy danych ani instalowania czegokolwiek na serwerze.
+Grę można też sprawdzić na komputerze: wystarczy otworzyć plik index.html.
+
+STEROWANIE
+Strzałka w lewo / w prawo (lub A / D)  sięgnij na półkę, przytrzymaj, aby brać kolejne sztuki
+Strzałka w górę (W)                    szybciej
+Strzałka w dół (S, spacja)             stój
+Backspace                              odłóż ostatni produkt
+Enter                                  do kasy
+P lub Esc                              pauza (tylko gdy grasz samemu)
+M                                      dźwięk
+Na telefonie są przyciski na ekranie.
+
+CO MOŻNA ZMIENIĆ
+js/ustawienia.js        czas, prędkość, długość list, budżet, produkty i ceny
+js/dzwiek.js            na końcu pliku: teksty komunikatów z głośnika
+js/siec-ustawienia.js   serwer pośredniczący dla gry we dwoje
+
+GRA WE DWOJE
+Przeglądarki łączą się bezpośrednio ze sobą. W odnalezieniu się pomaga darmowy publiczny serwer PeerJS.
+Część sieci, zwłaszcza komórkowych i firmowych, blokuje takie połączenia. Wtedy potrzebny jest
+serwer TURN wpisany w js/siec-ustawienia.js (w pliku jest przykład).
+
+LICENCJE
+three.js i PeerJS: MIT. Czcionki Barlow i Patrick Hand: OFL. Pliki licencji są w folderze lib i muszą tam zostać.
+
+PLATFORMA RYNEK GRACZY
+Ten folder musi leżeć obok pliku help.js platformy (../help.js: przycisk pomocy i klawisz H).
+Bez niego gra działa, tylko bez okna pomocy.
