@@ -13,4 +13,4 @@ for(const d of gems){const y=d.y+Math.sin(t*3+d.x)*4;g.shadowColor='#7ff';g.shad
 for(const f of foes){if(f.dead)continue;const y=PL[f.i][1];E(f.x,y-15,18,16,'#fff');E(f.x,y-38,12,12,'#eef');E(f.x-4,y-40,2,2,'#000');E(f.x+4,y-40,2,2,'#000');P('#f80',f.x,y-37,f.x+f.d*16,y-35,f.x,y-32)}
 hero(p.x,p.y,p.d,t,now.l||now.r);g.restore();text(`Diamenty: ${got} / ${got+gems.length}`,20,40,28,'left');
 if(t<8)text('Strzałki: bieg. Spacja / A: skok, przytrzymaj, by szybować. ↓ / X: kilof',W/2,90,22);if(won){text('Brawo! Wszystkie diamenty są Twoje!',W/2,240,34);text('Skok = zagraj jeszcze raz',W/2,290)}});
-</script><script src="help.js?v=9"></script></html>
+</script><script src="help.js?v=10"></script></html>

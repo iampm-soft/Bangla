@@ -5,7 +5,7 @@
 <title>Wieża Zupki</title>
 <meta name="claude:search" content="Prototyp gry obby 3D w przeglądarce. Gracz skacze po kolorowej wieży, zbiera składniki zupki chińskiej i pieniążki oraz kupuje ulepszenia. Działa z klawiaturą i dotykiem.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<link rel="stylesheet" href="rybobranie-szamotuly/lib/czcionka.css">
+<link rel="stylesheet" href="lib/czcionka.css">
 <style>
 :root{--ink:#2b1d52;--card:#fffdf4;--hot:#ff5a5f}
 html,body{margin:0;height:100%;overflow:hidden;background:#8fd8ff;color:var(--ink);font:700 16px 'Baloo 2',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
@@ -20,7 +20,7 @@ body.make #make{display:block}
 body.make #hud,body.make #shop,body.make #joy,body.make #jump{display:none}
 @media (orientation:landscape){#make{left:auto;right:8px;bottom:8px;transform:none;max-height:90vh}}
 #chip:empty{display:none}
-@media (orientation:portrait){body #chip{top:auto;bottom:160px}#shop{font-size:14px}#hud{max-width:calc(100vw - 240px)}}
+@media (orientation:portrait){body #chip{top:auto;bottom:160px}#shop{font-size:14px}body #hud{max-width:calc(100vw - 240px)}}
 .box{position:fixed;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:6px 12px}
 #hud{top:calc(8px + env(safe-area-inset-top,0px));left:8px;max-width:55%}
 #shop{top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;flex-direction:column;gap:5px}
@@ -361,6 +361,6 @@ function frame(t,dt){
 paint();dress();spawn();creator();loop(frame);
 })();
 </script>
-<script src="help.js?v=9"></script>
+<script src="help.js?v=10"></script>
 </body>
 </html>
