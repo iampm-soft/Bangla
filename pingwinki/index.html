@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Pingwinków ślizganie po śniadanie</title>
+<meta name="claude:search" content="Gra 3D: pingwin na łyżwach okrąża zimowy rynek w Szamotułach po śniadanie. Łapie ryby, omija przeszkody i ślizgiem na brzuchu podcina innych łyżwiarzy. Trzy trasy: popołudnie, wieczór i śnieżyca. Penguin ice skating racing game, belly slide, winter market square.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../lib/czcionka.css">
+<style>
+:root{color-scheme:light;--ink:#1c2350;--coral:#ff5a4e;--sun:#ffd35c;--foam:#fff8f0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#e98f7c;color:var(--ink);font:500 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;font-weight:700;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:12px 14px auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#hud>*{background:var(--foam);border-radius:14px;height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:700}
+#hud svg{height:22px;display:block}
+#fish{font-size:21px}#hud .gap{flex:1;background:none;padding:0}
+#toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:14px;font-weight:700;text-align:center;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+#panel,#duo{position:fixed;left:50%;bottom:max(20px,4vh);transform:translateX(-50%);width:min(560px,calc(100vw - 32px));max-height:calc(100% - 40px);overflow:auto;background:var(--foam);border-radius:26px;padding:20px 24px 22px;touch-action:pan-y}
+h1{margin:0;font-size:clamp(36px,7vw,50px);line-height:1.05;font-weight:800}
+#panel p,#duo p{margin:6px 0 14px}
+#levels,.trasy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#levels button,.trasy button{background:#ffe3cf;border-radius:14px;padding:9px 6px;line-height:1.2;min-height:62px;font-size:16px}
+#levels button small{display:block;font-size:14px;font-weight:500}
+#levels button[aria-pressed=true],.trasy button[aria-pressed=true]{background:var(--sun)}
+#levels button:disabled{opacity:.5;cursor:default}
+#go,.big{width:100%;background:var(--coral);color:#fff;color:#2a0b10;font-size:21px;min-height:54px;border-radius:16px}
+#keys{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:15px}
+#keys b{background:#ffe3cf;border-radius:7px;padding:1px 8px}
+#touch{display:none}
+.t #touch{display:block}.t .kb{display:none!important}
+#stick{position:fixed;left:20px;bottom:24px;width:132px;height:132px;border-radius:50%;background:#1c235073;touch-action:none}
+#nub{position:absolute;left:36px;top:36px;width:60px;height:60px;border-radius:50%;background:var(--foam)}
+#jump{position:fixed;right:22px;bottom:34px;width:108px;height:108px;border-radius:50%;background:var(--coral);color:#2a0b10;font-size:20px;touch-action:none}
+@media(max-width:480px){#lvl{display:none!important}#hud{gap:6px}#hud>*{padding:0 9px}#hearts svg{height:17px}#hearts{gap:4px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#map{position:fixed;top:66px;right:14px;width:116px;height:92px;background:#fff8f0d9;border-radius:14px;pointer-events:none}
+#q{background:none;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:44px;margin-top:4px;padding:0}
+@media(min-width:860px){#panel,#duo{left:clamp(24px,4vw,64px);bottom:auto;top:50%;transform:translateY(-50%);width:430px}}
+h1{font-size:clamp(27px,5.4vw,38px)!important}
+@media(max-width:480px){#hud{flex-wrap:nowrap!important}#hud>*{padding:0 8px!important;flex:none}#hud .gap{flex:1!important;padding:0!important}#fish{font-size:18px}#lap{font-size:15px}#map{width:92px;height:73px}#toast{top:150px}}
+#panel .soft,#duo .soft{width:100%;margin-top:10px;background:#ffe3cf;min-height:48px;border-radius:14px;padding:6px 12px}
+#duo .big+.soft{margin-top:10px}#duo label{display:block;font-weight:700;margin-bottom:6px}#duo .czeka{font-weight:700}
+.wiersz{display:flex;gap:8px;margin-bottom:14px}.wiersz input{flex:1;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9c3b3;border-radius:14px;padding:0 14px;min-height:48px;user-select:text;-webkit-user-select:text}.wiersz input:focus-visible{outline:3px solid var(--ink)}.wiersz input[aria-invalid]{border-color:#c4262e}#kod{text-transform:uppercase}#kod::placeholder{text-transform:none}
+.wiersz button{background:var(--sun);border-radius:14px;padding:0 18px;min-height:48px;flex:none}.kod{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:.1em;margin:0 0 12px;user-select:text;-webkit-user-select:text}
+#slz{background:linear-gradient(90deg,var(--sun) var(--p,100%),var(--foam) var(--p,100%))!important}.t #slz{display:none}
+#dive{position:fixed;right:124px;bottom:112px;width:88px;height:88px;border-radius:50%;background:var(--sun);font-size:18px;touch-action:none}
+#fps{position:fixed;left:14px;bottom:12px;background:#1c2350;color:#fff;font-size:14px;padding:4px 10px;border-radius:9px;max-width:92vw;pointer-events:none}
+</style></head><body>
+<canvas id="c" aria-label="Plansza gry"></canvas>
+<div id="hud" hidden>
+ <div id="fish"><svg viewBox="0 0 34 22"><path d="M2 3l9 6c4-6 14-8 21 2-7 10-17 8-21 2l-9 6c2-5 2-11 0-16z" fill="#ff5a4e"/><circle cx="25" cy="9" r="2" fill="#1c2350"/></svg><span id="fc"></span></div>
+ <div id="hearts"></div><div id="lap"></div><div id="slz">Ślizg</div><i class="gap"></i>
+ <button id="mute" aria-label="Wyłącz dźwięk"></button>
+ <button id="pause" aria-label="Pauza"><svg viewBox="0 0 20 22" fill="#1c2350"><rect x="2" y="2" width="6" height="18" rx="2"/><rect x="12" y="2" width="6" height="18" rx="2"/></svg></button>
+</div>
+<canvas id="map" width="232" height="184" hidden aria-hidden="true"></canvas>
+<div id="fps" hidden></div>
+<div id="toast" role="status"></div>
+<div id="touch" hidden><div id="stick"><div id="nub"></div></div><button id="dive">Ślizg</button><button id="jump">Skok</button></div>
+<div id="panel"><h1 id="ttl">Pingwinków ślizganie po śniadanie</h1><p id="msg">Trzy okrążenia rynku po śniadanie. Łap ryby, omijaj przeszkody i podcinaj innych łyżwiarzy ślizgiem na brzuchu.</p>
+<div id="levels"></div><button id="go" disabled>Wczytuję…</button><button id="we2" class="soft">Graj we dwoje przez internet</button>
+<div id="keys" class="kb"><span><b>A</b> <b>D</b> lub <b>←</b> <b>→</b> skręt</span><span><b>W</b> lub <b>↑</b> odpychanie</span><span><b>S</b> hamowanie</span><span><b>Spacja</b> skok</span><span><b>E</b> lub <b>Enter</b> ślizg na brzuchu</span></div><button id="q"></button></div>
+<div id="duo" hidden></div>
+<script src="../help.js?v=10"></script>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/peerjs.min.js"></script>
+<script src="../lib/siec.js"></script>
+<script src="dane/swiat.js"></script>
+<script src="gra.js"></script>
+<script src="../most.js"></script>
+</body></html>
