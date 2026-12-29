@@ -3,7 +3,7 @@
 <title>Wyścigi kapibar</title>
 <meta name="claude:search" content="Gra 3D w przeglądarce: kapibary w czapkach z pomponem i goglach ścigają się na drewnianych sankach. Gracz omija pieńki, bałwany i narciarzy, skacze na śnieżnych skoczniach i zbiera jedzenie. Cztery trasy, tryb solo z komputerem i wyścig we dwoje przez internet. Capybara sled racing game, downhill winter racer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../lib/czcionka.css">
+<link rel="stylesheet" href="lib/czcionka.css">
 <style>
 :root{color-scheme:light;--ink:#16325c;--coral:#ff6a1a;--sun:#ffd34d;--foam:#f7fbff}
 *{box-sizing:border-box;min-width:0}
@@ -66,13 +66,11 @@ h1{font-size:clamp(27px,5.4vw,38px)!important}
 <div id="touch" hidden><div id="stick"><div id="nub"></div></div><button id="ham">Hamuj</button><button id="gaz">Szybciej</button></div>
 <div id="panel"><h1 id="ttl">Wyścigi kapibar</h1><p id="msg"></p><div id="levels"></div>
 <button id="go" disabled>Przygotowuję trasę…</button><button id="we2" class="soft">Ścigaj się we dwoje przez internet</button>
-<button id="god" role="switch" aria-checked="false"><i></i><span><b>God mode</b> (tylko solo): zderzenia nie zabierają życia i nie spowalniają</span></button>
+<button id="god" role="switch" aria-checked="false"><i></i><span><b>God mode</b> (tylko solo): jedziesz bez rywali i przenikasz przez przeszkody</span></button>
 <div id="keys" class="kb"><span><b>A</b> <b>D</b> lub <b>←</b> <b>→</b> skręt</span><span><b>W</b> szybciej</span><span><b>S</b> hamowanie</span><span><b>P</b> pauza</span><span><b>M</b> muzyka</span></div><button id="q"></button></div>
 <div id="duo" hidden></div>
-<script src="../help.js?v=10"></script>
-<script src="../lib/three.min.js"></script>
-<script src="../lib/peerjs.min.js"></script>
-<script src="../lib/siec.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/siec.js"></script>
 <script src="gra.js"></script>
-<script src="../most.js"></script>
 </body></html>
