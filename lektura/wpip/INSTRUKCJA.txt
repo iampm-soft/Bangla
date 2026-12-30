@@ -1,0 +1,33 @@
+W PUSTYNI I W PUSZCZY - GRA: INSTALACJA NA APACHE
+
+Potrzebne: Apache z PHP 8.1 lub nowszym. Baza danych nie jest potrzebna.
+
+1. Skopiuj cały katalog "wpustyni" do katalogu strony, np. /var/www/html/wpustyni
+2. Pozwól serwerowi zapisywać w katalogu "dane":
+      sudo chown -R www-data:www-data /var/www/html/wpustyni/dane
+   (na serwerach Red Hat i Fedora zamiast www-data wpisz apache)
+3. Otwórz w przeglądarce adres http://twoj-serwer/wpustyni/
+4. SPRAWDŹ OCHRONĘ: adres http://twoj-serwer/wpustyni/dane/wyniki.csv
+   ma pokazać błąd 403. Jeśli widać plik, dopisz w konfiguracji Apache:
+      <Directory /var/www/html/wpustyni/dane>
+          Require all denied
+      </Directory>
+   i przeładuj serwer: sudo systemctl reload apache2
+
+WYNIKI
+   Plik dane/wyniki.csv otworzysz w Excelu lub LibreOffice.
+   Jeden wiersz to jedna gra: nick, tryb, daty, zdobyte punkty, dobre i błędne odpowiedzi.
+   Aby zacząć od zera, skasuj wyniki.csv oraz pliki .php z katalogu dane/gry.
+
+LEKTOR
+   Dialogi czyta polski głos z przeglądarki ucznia, więc jakość zależy od komputera.
+   Najlepiej brzmi Microsoft Edge (głosy Zofia i Marek, potrzebny internet).
+   Bez polskiego głosu przycisk lektora się nie pojawia i zostają same napisy.
+
+PYTANIA I DIALOGI
+   Są w pliku tresc.php. Pierwsza odpowiedź na liście jest zawsze dobra.
+   Listę niedozwolonych słów w nickach znajdziesz na końcu tego pliku ("zakazane").
+
+LICZBA PYTAŃ I PRÓG
+   Na początku api.php: NA_ETAP (8 pytań w scenie) i ZALICZA (6 dobrych).
+   Te same liczby zmień w pierwszych wierszach gra.js.
